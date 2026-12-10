@@ -1,5 +1,12 @@
 # ThingBeat - Development Changelog
 
+## 2026-12-10 - Fix AI image description (retired Claude model)
+
+- ✅ **`/api/describe` returned 404 on every request**
+  - **Issue**: Anthropic retired `claude-sonnet-4-5` on 2026-11-30, so the API answered `not_found_error`
+  - **Solution**: Switched the model to `claude-sonnet-5-5` in `src/app/api/describe/route.ts`
+  - **Verified**: Local request with a real image returns a descriptor (`end_turn`, ~300 output tokens, within `max_tokens: 1024`); type-check and build pass
+
 ## 2025-12-04 - Bayer Matrix Dithering Shader
 
 ### Visual Enhancements
